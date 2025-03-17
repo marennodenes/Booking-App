@@ -1,6 +1,7 @@
 package BookingProject;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class BookRoom {
     private Room typeOfRoom; 
@@ -57,9 +58,17 @@ public class BookRoom {
         throw new IllegalArgumentException("For mange personer for én bestilling. Del opp bestillingen.");
     }
 
-    // adder bookingen i BookingSystem ??
+    // adder bookingen i BookingSystem
     public void addBooking() {
-        
+        ArrayList<Object> newBooking = new ArrayList<>();
+        newBooking.add(this.name);
+        newBooking.add(this.startDate);
+        newBooking.add(this.endDate);
+        newBooking.add(this.numberOfGuests);
+        newBooking.add(this.phoneNumber);
+        newBooking.add(this.typeOfRoom);
+
+        addBooking(newBooking);
     }
 
     // getters
