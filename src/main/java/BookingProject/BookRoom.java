@@ -36,12 +36,25 @@ public class BookRoom {
     public void findRoom() {
         if (this.numberOfGuests == 1) {
             this.typeOfRoom = new SingleRoom();
-            if (this.typeOfRoom.getAvilableRoomsCount() > 0) {
-                
+            if (this.typeOfRoom.avilableRoomsCount() > 0) {
+                this.typeOfRoom.selectedRoom();
+            }
+
+        else if (this.numberOfGuests > 1 && this.numberOfGuests > 4) {
+            this.typeOfRoom = new DoubleRoom();
+            if (this.typeOfRoom.avilableRoomsCount() > 0) {
+                this.typeOfRoom.selectedRoom();
             }
         }
 
-        
+        else if (this.numberOfGuests > 3 && this.numberOfGuests >= 6) {
+            this.typeOfRoom = new Suite();
+            if (this.typeOfRoom.avilableRoomsCount() > 0) {
+                this.typeOfRoom.selectedRoom();
+            }
+        }
+
+        throw new IllegalArgumentException("For mange personer for én bestilling. Del opp bestillingen.");
     }
 
     // adder bookingen i BookingSystem ??
