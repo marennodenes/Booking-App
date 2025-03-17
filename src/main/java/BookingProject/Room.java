@@ -1,5 +1,9 @@
 package BookingProject;
 
-public interface Room extends Comparable<Room>{
+public interface Room{
+
+    public int getNumberOfGuests();
+    public int getNumberOfRooms();
+    public int avilableRoomsCount();
     
 }
