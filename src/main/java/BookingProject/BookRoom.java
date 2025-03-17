@@ -34,7 +34,10 @@ public class BookRoom {
 
     // finner ut hvilket rom som passer for bestillingen
     public void findRoom() {
-        if
+        if (this.numberOfGuests == 1) {
+            this.typeOfRoom = "Enkeltrom";
+
+        }
 
         this.typeOfRoom = 
     }
