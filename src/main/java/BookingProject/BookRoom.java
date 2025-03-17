@@ -1,9 +1,8 @@
 package BookingProject;
 
-import java.util.Comparator;
 import java.util.Date;
 
-public class BookRoom implements Comparator<Room> {
+public class BookRoom {
     private Room typeOfRoom; 
     private String name;
     private Date startDate;
