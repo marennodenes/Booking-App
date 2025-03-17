@@ -10,6 +10,7 @@ public class BookRoom {
     private int numberOfGuests;
     private int phoneNumber;
 
+    // konstruktør
     public BookRoom(String name, Date startDate, Date endDate, int numberOfGuests, int phoneNumber) {
         this.name = name;
         this.startDate = startDate;
@@ -18,10 +19,12 @@ public class BookRoom {
         this.phoneNumber = phoneNumber;
     }
 
+    // finner ut hvilket rom som passer for bestillingen
     public String findRoom() {
-
+        
     }
 
+    // adder bookingen i BookingSystem ??
     public void addBooking() {
         
     }
