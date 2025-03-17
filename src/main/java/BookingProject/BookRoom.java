@@ -12,6 +12,7 @@ public class BookRoom {
     private String phoneNumber;
 
     private ArrayList<Object> newBooking = new ArrayList<>();
+    private static BookingSystem bookingSystem = new BookingSystem();
 
     // konstruktør
     public BookRoom(String name, LocalDate startDate, LocalDate endDate, int numberOfGuests, String phoneNumber) {
@@ -58,6 +59,7 @@ public class BookRoom {
         }
 
         throw new IllegalArgumentException("For mange personer for én bestilling. Del opp bestillingen.");
+    } 
     }
 
     // adder bookingen i BookingSystem
@@ -69,10 +71,9 @@ public class BookRoom {
         newBooking.add(this.phoneNumber);
         newBooking.add(this.typeOfRoom);
 
-        addBooking(newBooking);
+        bookingSystem.addBooking(newBooking);
     }
-
-    // getters
+            // getters
     public Room getTypeOfRoom() {
         return typeOfRoom;
     }
