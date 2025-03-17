@@ -6,10 +6,10 @@ import java.util.Iterator;
 
 public class BookingSystem {
 
-    private ArrayList<ArrayList<BookRoom>> olderbookings = new ArrayList<>(); //2D liste med bookings
-    private ArrayList<ArrayList<BookRoom>> futurebookings = new ArrayList<>(); //2D liste med bookings
+    private ArrayList<ArrayList<Object>> olderbookings = new ArrayList<>(); //2D liste med bookings
+    private ArrayList<ArrayList<Object>> futurebookings = new ArrayList<>(); //2D liste med bookings
 
-    public void addBooking(ArrayList<BookRoom> booking){ //legger til booking i futurebookings
+    public void addBooking(ArrayList<Object> booking){ //legger til booking i futurebookings
 
         futurebookings.add(booking);
     }
@@ -18,11 +18,11 @@ public class BookingSystem {
 
         LocalDate today = LocalDate.now();
 
-        Iterator<ArrayList<BookRoom>> iterator = futurebookings.iterator(); //itererer over futurebookings
+        Iterator<ArrayList<Object>> iterator = futurebookings.iterator(); //itererer over futurebookings
 
         while (iterator.hasNext()) {
 
-            ArrayList<BookRoom> list = iterator.next();
+            ArrayList<Object> list = iterator.next();
             LocalDate endDate = list.get(2).getEndDate();
             if (endDate.isBefore(today)) {
                 System.out.println("Bestilling " + list 
