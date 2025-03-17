@@ -8,20 +8,33 @@ public class BookRoom {
     private LocalDate startDate;
     private LocalDate endDate;
     private int numberOfGuests;
-    private int phoneNumber;
+    private String phoneNumber;
 
     // konstruktør
-    public BookRoom(String name, LocalDate startDate, LocalDate endDate, int numberOfGuests, int phoneNumber) {
+    public BookRoom(String name, LocalDate startDate, LocalDate endDate, int numberOfGuests, String phoneNumber) {
         this.name = name;
         this.startDate = startDate;
         this.endDate = endDate;
         this.numberOfGuests = numberOfGuests;
+
+        checkPhoneNumber(phoneNumber);
         this.phoneNumber = phoneNumber;
+    }
+
+    private boolean checkPhoneNumber(String phoneNumber) {
+        if (phoneNumber.length() < 8 || phoneNumber.length() > 8) {
+            throw new IllegalArgumentException("Telefonnummeret må inneholde 8 tall");
+        }
+        if (phoneNumber.startsWith("4") || phoneNumber.startsWith("9")) {
+            throw new IllegalArgumentException("Nummeret må starte med 4 eller 9");
+        }
+
+        return true;
     }
 
     // finner ut hvilket rom som passer for bestillingen
     public void findRoom() {
-
+        if
 
         this.typeOfRoom = 
     }
@@ -52,7 +65,7 @@ public class BookRoom {
         return numberOfGuests;
     }
 
-    public int getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 
