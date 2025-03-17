@@ -20,5 +20,10 @@ public class DoubleRoom implements Room{
     public int avilableRoomsCount() {
         return this.avilableRoomsCount;
     }
+
+    @Override
+    public void selectedRoom() {
+        avilableRoomsCount --;
+    }
     
 }
