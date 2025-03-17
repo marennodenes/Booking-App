@@ -23,9 +23,9 @@ public class BookingSystem {
         while (iterator.hasNext()) {
 
             ArrayList<BookRoom> list = iterator.next();
-            LocalDate endDate = (LocalDate) list.get(2);
+            LocalDate endDate = list.get(2).getEndDate();
             if (endDate.isBefore(today)) {
-                bookings.remove(list);
+                iterator.remove(list);
             }
 
         }
