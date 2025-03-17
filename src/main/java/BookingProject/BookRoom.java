@@ -59,7 +59,7 @@ public class BookRoom {
     }
 
     // adder bookingen i BookingSystem
-    public void addBooking() {
+    public void addNewBooking() {
         ArrayList<Object> newBooking = new ArrayList<>();
         newBooking.add(this.name);
         newBooking.add(this.startDate);
