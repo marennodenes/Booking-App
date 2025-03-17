@@ -25,4 +25,30 @@ public class BookRoom {
     public void addBooking() {
         
     }
+
+    // getters
+    public Room getTypeOfRoom() {
+        return typeOfRoom;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Date getStartDate() {
+        return startDate;
+    }
+
+    public Date getEndDate() {
+        return endDate;
+    }
+
+    public int getNumberOfGuests() {
+        return numberOfGuests;
+    }
+
+    public int getPhoneNumber() {
+        return phoneNumber;
+    }
+
 }
