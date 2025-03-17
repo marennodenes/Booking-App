@@ -2,9 +2,9 @@ package BookingProject;
 
 public class Suite implements Room{
 
-    private int numberOfGuests = 2;
-    private int numberOfRooms = 20;
-    private int avilableRoomsCount = 20;
+    private int numberOfGuests = 3;
+    private int numberOfRooms = 3;
+    private int avilableRoomsCount = 3;
 
     @Override
     public int getNumberOfGuests() {
@@ -20,5 +20,12 @@ public class Suite implements Room{
     public int avilableRoomsCount() {
         return this.avilableRoomsCount;
     }
+
+    @Override
+    public void selectedRoom() {
+        avilableRoomsCount --;
+    }
+
+    
     
 }
