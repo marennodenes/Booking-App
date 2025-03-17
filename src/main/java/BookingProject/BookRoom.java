@@ -20,8 +20,10 @@ public class BookRoom {
     }
 
     // finner ut hvilket rom som passer for bestillingen
-    public String findRoom() {
+    public void findRoom() {
 
+
+        this.typeOfRoom = 
     }
 
     // adder bookingen i BookingSystem ??
