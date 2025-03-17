@@ -11,6 +11,8 @@ public class BookRoom {
     private int numberOfGuests;
     private String phoneNumber;
 
+    private ArrayList<Object> newBooking = new ArrayList<>();
+
     // konstruktør
     public BookRoom(String name, LocalDate startDate, LocalDate endDate, int numberOfGuests, String phoneNumber) {
         this.name = name;
@@ -33,7 +35,7 @@ public class BookRoom {
         return true;
     }
 
-    // finner ut hvilket rom som passer for bestillingen
+    // finner ut hvilket rom som passer for bestillingen mtp. antall gjester
     public void findRoom() {
         if (this.numberOfGuests == 1) {
             this.typeOfRoom = new SingleRoom();
@@ -41,14 +43,14 @@ public class BookRoom {
                 this.typeOfRoom.selectedRoom();
             }
 
-        else if (this.numberOfGuests > 1 && this.numberOfGuests > 4) {
+        else if (this.numberOfGuests > 1 && this.numberOfGuests >= 3) {
             this.typeOfRoom = new DoubleRoom();
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
             }
         }
 
-        else if (this.numberOfGuests > 3 && this.numberOfGuests >= 6) {
+        else if (this.numberOfGuests > 3 && this.numberOfGuests <= 6) {
             this.typeOfRoom = new Suite();
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
@@ -60,7 +62,6 @@ public class BookRoom {
 
     // adder bookingen i BookingSystem
     public void addNewBooking() {
-        ArrayList<Object> newBooking = new ArrayList<>();
         newBooking.add(this.name);
         newBooking.add(this.startDate);
         newBooking.add(this.endDate);
