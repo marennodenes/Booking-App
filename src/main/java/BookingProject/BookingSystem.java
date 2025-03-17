@@ -23,7 +23,8 @@ public class BookingSystem {
         while (iterator.hasNext()) {
 
             ArrayList<Object> list = iterator.next();
-            LocalDate endDate = list.get(2).getEndDate();
+            LocalDate endDate = (LocalDate) list.get(2);
+   
             if (endDate.isBefore(today)) {
                 System.out.println("Bestilling " + list 
                 + " er fjernet fra kommende bookinger nå lagt til i gamle bestillinger");
