@@ -17,11 +17,6 @@ import org.apache.poi.ss.usermodel.Cell;
 
 public class BookingFile {
 
-    private static BookingSystem system = new BookingSystem();
-
-    private ArrayList<ArrayList<Object>> futureBookings = system.getFuturebookings();
-    private ArrayList<ArrayList<Object>> olderBookings = system.getOlderbookings();
-
     public void readFromFile(String filename) {
 
         try (FileInputStream fis = new FileInputStream(new File(filename));
@@ -83,20 +78,6 @@ public class BookingFile {
                 }
             }
 
-    }
-
-    public static void main(String[] args) {
-
-        LocalDate startDate = LocalDate.of(2024, 3, 18);
-        LocalDate endDate = LocalDate.of(2024, 3, 20);
-        
-        BookRoom booking1 = new BookRoom("Helene", startDate, endDate,1 , "94839347");
-        booking1.findRoom();
-        booking1.addNewBooking();
-
-        BookingSystem system = new BookingSystem();
-
-        system.writeToFile();
     }
 
 }
