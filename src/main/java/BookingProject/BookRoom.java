@@ -12,7 +12,7 @@ public class BookRoom {
     private String phoneNumber;
 
     private ArrayList<Object> newBooking = new ArrayList<>();
-    private static BookingSystem bookingSystem = new BookingSystem();
+    private static BookingSystem bookingSystem;
 
     // konstruktør
     public BookRoom(String name, LocalDate startDate, LocalDate endDate, int numberOfGuests, String phoneNumber) {
