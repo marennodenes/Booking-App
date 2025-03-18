@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -15,11 +16,6 @@ import org.apache.poi.xssf.usermodel.*;
 import org.apache.poi.ss.usermodel.Cell;
 
 public class BookingFile {
-
-    private static BookingSystem system = new BookingSystem();
-
-    private ArrayList<ArrayList<Object>> futureBookings = system.getFuturebookings();
-    private ArrayList<ArrayList<Object>> olderBookings = system.getOlderbookings();
 
     public void readFromFile(String filename) {
 
@@ -45,25 +41,6 @@ public class BookingFile {
         } catch (IOException e) {
             System.out.println("Feil ved lesing av fil: " + e.getMessage()); // Feilhåndtering
         }
-    }
-
-    public void writeToFile(String filename){
-
-        try (Workbook workbook = new XSSFWorkbook()) {
-            XSSFSheet futureSheet = (XSSFSheet) workbook.createSheet("FutureBookings");
-            XSSFSheet olderSheet = (XSSFSheet) workbook.createSheet("OlderBookings");
-
-            writeSheetData(futureSheet, futureBookings);
-            writeSheetData(olderSheet, olderBookings);
-
-            try (FileOutputStream fileOut = new FileOutputStream(filename)) {
-                workbook.write(fileOut);
-                System.out.println("Excel file written successfully!");
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
     }
 
     public void writeSheetData(XSSFSheet sheet, ArrayList<ArrayList<Object>> bookingList){
@@ -103,11 +80,4 @@ public class BookingFile {
 
     }
 
-    public static void main(String[] args) {
-
-        BookingFile file = new BookingFile();
-
-        file.writeToFile("Booking.xlsx");
-
-    }
 }
