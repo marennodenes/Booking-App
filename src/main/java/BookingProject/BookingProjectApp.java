@@ -1,5 +1,23 @@
 package BookingProject;
 
+import java.util.Scanner;
+
 public class BookingProjectApp {
-    
+    // Starter opp appen, og styrer interaksjonene med brukeren
+
+    public static void main(String[] args) {
+        // opprette et nytt BookingSystem-objekt
+        BookingSystem bookingSystem = new BookingSystem();
+
+        // Opprett en BookingProjectController og send inn bookingSystem
+        BookingProjectController controller = new BookingProjectController(bookingSystem);
+
+        // Start applikasjonen
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) { // 'while true'
+            
+        }
+    }
 }

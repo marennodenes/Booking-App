@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.Scanner;
 
 public class BookingProjectController {
+    // håndterer logikken for å lage bookinger
 
     // instans av BookingSystem for å håndtere bookinger
     private BookingSystem bookingSystem;
