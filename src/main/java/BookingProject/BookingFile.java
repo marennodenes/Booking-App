@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -47,25 +48,6 @@ public class BookingFile {
         }
     }
 
-    public void writeToFile(String filename){
-
-        try (Workbook workbook = new XSSFWorkbook()) {
-            XSSFSheet futureSheet = (XSSFSheet) workbook.createSheet("FutureBookings");
-            XSSFSheet olderSheet = (XSSFSheet) workbook.createSheet("OlderBookings");
-
-            writeSheetData(futureSheet, futureBookings);
-            writeSheetData(olderSheet, olderBookings);
-
-            try (FileOutputStream fileOut = new FileOutputStream(filename)) {
-                workbook.write(fileOut);
-                System.out.println("Excel file written successfully!");
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-    }
-
     public void writeSheetData(XSSFSheet sheet, ArrayList<ArrayList<Object>> bookingList){
 
         String[] headers = {"Name", "StartDate", "EndDate", "Number of Guests", "PhoneNumber"};
@@ -105,9 +87,16 @@ public class BookingFile {
 
     public static void main(String[] args) {
 
-        BookingFile file = new BookingFile();
+        LocalDate startDate = LocalDate.of(2024, 3, 18);
+        LocalDate endDate = LocalDate.of(2024, 3, 20);
+        
+        BookRoom booking1 = new BookRoom("Helene", startDate, endDate,1 , "94839347");
+        booking1.findRoom();
+        booking1.addNewBooking();
 
-        file.writeToFile("Booking.xlsx");
+        BookingSystem system = new BookingSystem();
 
+        system.writeToFile();
     }
+
 }

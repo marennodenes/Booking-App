@@ -16,7 +16,6 @@ public class BookingSystem {
     private ArrayList<ArrayList<Object>> futurebookings = new ArrayList<>(); //2D liste med bookings
 
     private BookingFile file = new BookingFile(); //Fil som dette hotellet sender ting til
-    private static final String FILE_NAME = "Bookings.xlsx";
 
     public void addBooking(ArrayList<Object> booking){ //legger til booking i futurebookings
 
@@ -69,12 +68,5 @@ public class BookingSystem {
             e.printStackTrace();
         }
     }
-
-    public void readFromFile(){
-
-    }
-
-
-    
     
 }
