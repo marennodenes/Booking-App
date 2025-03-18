@@ -1,13 +1,22 @@
 package BookingProject;
 
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Iterator;
+
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class BookingSystem {
 
     private ArrayList<ArrayList<Object>> olderbookings = new ArrayList<>(); //2D liste med bookings
     private ArrayList<ArrayList<Object>> futurebookings = new ArrayList<>(); //2D liste med bookings
+
+    private BookingFile file = new BookingFile(); //Fil som dette hotellet sender ting til
+    private static final String FILE_NAME = "Bookings.xlsx";
 
     public void addBooking(ArrayList<Object> booking){ //legger til booking i futurebookings
 
@@ -34,5 +43,38 @@ public class BookingSystem {
 
         }
     }
+
+    public ArrayList<ArrayList<Object>> getOlderbookings() {
+        return olderbookings;
+    }
+
+    public ArrayList<ArrayList<Object>> getFuturebookings() {
+        return futurebookings;
+    }
+
+    public void writeToFile(){
+
+        try (Workbook workbook = new XSSFWorkbook()) {
+            XSSFSheet futureSheet = (XSSFSheet) workbook.createSheet("FutureBookings");
+            XSSFSheet olderSheet = (XSSFSheet) workbook.createSheet("OlderBookings");
+
+            file.writeSheetData(futureSheet, futurebookings);
+            file.writeSheetData(olderSheet, olderbookings);
+
+            try (FileOutputStream fileOut = new FileOutputStream("Bookings.xlsx")) {
+                workbook.write(fileOut);
+                System.out.println("Excel file written successfully!");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void readFromFile(){
+
+    }
+
+
+    
     
 }
