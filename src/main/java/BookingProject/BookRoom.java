@@ -3,7 +3,7 @@ package BookingProject;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class BookRoom {
+public class BookRoom{
     private Room typeOfRoom; 
     private String name;
     private LocalDate startDate;
@@ -12,7 +12,6 @@ public class BookRoom {
     private String phoneNumber;
 
     private ArrayList<Object> newBooking = new ArrayList<>();
-    private static BookingSystem bookingSystem;
 
     // konstruktør
     public BookRoom(String name, LocalDate startDate, LocalDate endDate, int numberOfGuests, String phoneNumber) {
@@ -29,7 +28,7 @@ public class BookRoom {
         if (phoneNumber.length() < 8 || phoneNumber.length() > 8) {
             throw new IllegalArgumentException("Telefonnummeret må inneholde 8 tall");
         }
-        if (phoneNumber.startsWith("4") || phoneNumber.startsWith("9")) {
+        if (!(phoneNumber.startsWith("4") || phoneNumber.startsWith("9"))) {
             throw new IllegalArgumentException("Nummeret må starte med 4 eller 9");
         }
 
@@ -58,12 +57,14 @@ public class BookRoom {
             }
         }
 
-        throw new IllegalArgumentException("For mange personer for én bestilling. Del opp bestillingen.");
+        else{
+            throw new IllegalArgumentException("For mange personer for én bestilling. Del opp bestillingen.");
+        }
     } 
     }
 
     // adder bookingen i BookingSystem
-    public void addNewBooking() {
+    public void addNewBooking(BookingSystem system) {
         newBooking.add(this.name);
         newBooking.add(this.startDate);
         newBooking.add(this.endDate);
@@ -71,7 +72,7 @@ public class BookRoom {
         newBooking.add(this.phoneNumber);
         newBooking.add(this.typeOfRoom);
 
-        bookingSystem.addBooking(newBooking);
+        system.addBooking(newBooking);
     }
             // getters
     public Room getTypeOfRoom() {

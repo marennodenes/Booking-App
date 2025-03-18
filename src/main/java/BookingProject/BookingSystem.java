@@ -12,15 +12,10 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class BookingSystem {
 
-    private ArrayList<ArrayList<Object>> olderbookings = new ArrayList<>(); //2D liste med bookings
-    private ArrayList<ArrayList<Object>> futurebookings = new ArrayList<>(); //2D liste med bookings
+    protected ArrayList<ArrayList<Object>> olderbookings = new ArrayList<>(); //2D liste med bookings
+    protected ArrayList<ArrayList<Object>> futurebookings = new ArrayList<>(); //2D liste med bookings
 
-    private BookingFile file;
-
-
-    public BookingSystem(BookingFile file) {
-        this.file = file;
-    }
+    private BookingFile file = new BookingFile();
 
     public void addBooking(ArrayList<Object> booking){ //legger til booking i futurebookings
 
@@ -53,10 +48,6 @@ public class BookingSystem {
     }
 
     public ArrayList<ArrayList<Object>> getFuturebookings() {
-        if (futurebookings.isEmpty()) {
-            System.out.println("NOOO");
-            
-        }
         System.out.println(futurebookings);
         return futurebookings;
     }
@@ -83,18 +74,19 @@ public class BookingSystem {
 
         LocalDate startDate = LocalDate.of(2024, 3, 18);
         LocalDate endDate = LocalDate.of(2024, 3, 20);
+        BookingSystem system = new BookingSystem();
         
         BookRoom booking1 = new BookRoom("Helene", startDate, endDate,1 , "94839347");
         booking1.findRoom();
-        booking1.addNewBooking();
+        booking1.addNewBooking(system);
+
+        BookRoom booking2 = new BookRoom("Maren", startDate, endDate,1 , "98512345");
+        booking2.findRoom();
+        booking2.addNewBooking(system);
 
         BookingFile file = new BookingFile();
 
-        BookingSystem system = new BookingSystem(file);
-
         System.out.println(system.getFuturebookings());
-        system.getOlderbookings();
-        system.getFuturebookings();
     }
     
 }
