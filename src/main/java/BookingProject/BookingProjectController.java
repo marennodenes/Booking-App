@@ -41,7 +41,7 @@ public class BookingProjectController {
         booking.findRoom();
 
         // Legge til bookingen i booking-systemet
-        booking.addBooking(bookingSystem);
+        booking.addNewBooking();
 
         // Melding om fullført bestilling
         System.out.println("Bestillingen er gjennomført!");
