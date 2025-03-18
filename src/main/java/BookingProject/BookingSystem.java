@@ -84,9 +84,7 @@ public class BookingSystem {
         booking2.findRoom();
         booking2.addNewBooking(system);
 
-        BookingFile file = new BookingFile();
-
-        System.out.println(system.getFuturebookings());
+        system.writeToFile();
     }
     
 }
