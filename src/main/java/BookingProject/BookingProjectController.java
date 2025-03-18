@@ -5,14 +5,16 @@ import java.util.Scanner;
 
 public class BookingProjectController {
 
+    // instans av BookingSystem for å håndtere bookinger
     private BookingSystem bookingSystem;
 
+    // Kontruktør som tar inn en instans av Bookingsystem
     public BookingProjectController(BookingSystem bookingSystem) {
         this.bookingSystem = bookingSystem;
     }
 
     // metode for å ta imot og behandle en ny bestilling. Simulerer en brukerinput
-    private void makeBooking() {
+    public void makeBooking() {
         Scanner scanner = new Scanner(System.in);
 
         // Få brukerinput for å få bookingdetalsjene
