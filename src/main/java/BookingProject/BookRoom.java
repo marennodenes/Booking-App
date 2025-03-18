@@ -5,6 +5,7 @@ import java.util.ArrayList;
 
 public class BookRoom{
     private Room typeOfRoom; 
+    private String selectedRoom;
     private String name;
     private LocalDate startDate;
     private LocalDate endDate;
@@ -39,12 +40,14 @@ public class BookRoom{
     public void findRoom() {
         if (this.numberOfGuests == 1) {
             this.typeOfRoom = new SingleRoom();
+            this.selectedRoom = "Single room";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
             }
 
         else if (this.numberOfGuests > 1 && this.numberOfGuests >= 3) {
             this.typeOfRoom = new DoubleRoom();
+            this.selectedRoom = "Double room";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
             }
@@ -52,6 +55,7 @@ public class BookRoom{
 
         else if (this.numberOfGuests > 3 && this.numberOfGuests <= 6) {
             this.typeOfRoom = new Suite();
+            this.selectedRoom = "Suite";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
             }
@@ -70,7 +74,7 @@ public class BookRoom{
         newBooking.add(this.endDate);
         newBooking.add(this.numberOfGuests);
         newBooking.add(this.phoneNumber);
-        newBooking.add(this.typeOfRoom);
+        newBooking.add(this.selectedRoom);
 
         system.addBooking(newBooking);
     }

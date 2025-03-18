@@ -45,7 +45,7 @@ public class BookingFile {
 
     public void writeSheetData(XSSFSheet sheet, ArrayList<ArrayList<Object>> bookingList){
 
-        String[] headers = {"Name", "StartDate", "EndDate", "Number of Guests", "PhoneNumber"};
+        String[] headers = {"Name", "StartDate", "EndDate", "Number of Guests", "PhoneNumber", "Room type"};
 
             // Create header row
             Row headerRow = sheet.createRow(0);
@@ -57,7 +57,7 @@ public class BookingFile {
             //Iterere gjennom rows and columns
             for (int rowIndex = 0; rowIndex < bookingList.size(); rowIndex++) {
 
-                Row row = sheet.createRow(rowIndex);
+                Row row = sheet.createRow(rowIndex+1);
                 ArrayList<Object> rowData = bookingList.get(rowIndex);
 
                 for (int colIndex = 0; colIndex < rowData.size(); colIndex++) {
