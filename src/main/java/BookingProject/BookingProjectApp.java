@@ -17,7 +17,10 @@ public class BookingProjectApp {
         boolean running = true;
 
         while (running) { // 'while true'
-            
+            System.out.println("\n");
         }
     }
+
+    // lukk scanner
+    scanner.close();
 }
