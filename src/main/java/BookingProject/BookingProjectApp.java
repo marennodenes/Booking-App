@@ -17,7 +17,24 @@ public class BookingProjectApp {
         boolean running = true;
 
         while (running) { // 'while true'
-            System.out.println("\n");
+            System.out.println("\nVelkommen! Her kan du legge inn bookingen din.");
+            System.out.println("1: Opprett en booking");
+            System.out.println("2: Avslutt");
+
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1" :
+                    controller.makeBooking();
+                    break;
+
+                case "2" :
+                    break;
+
+                default:
+                    System.out.println("Avslutter applikasjonen");
+                    break;
+            }
         }
     }
 
