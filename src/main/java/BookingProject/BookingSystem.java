@@ -94,6 +94,7 @@ public class BookingSystem {
 
         System.out.println(system.getFuturebookings());
         system.getOlderbookings();
+        system.getFuturebookings();
     }
     
 }
