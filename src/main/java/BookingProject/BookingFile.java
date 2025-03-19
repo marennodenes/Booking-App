@@ -14,6 +14,7 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.*;
 
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.DateUtil;
 
 public class BookingFile {
 
@@ -33,6 +34,13 @@ public class BookingFile {
                 Iterator<Cell> cellIterator = row.cellIterator();
                 while (cellIterator.hasNext()) {
                     Cell cell = cellIterator.next();
+                    if (cell != null && DateUtil.isCellDateFormatted(cell) && cell.getColumnIndex() == 2) {
+                        LocalDate dato = cell.getDateCellValue().toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDate();
+
+                        if (dato.isBefore(LocalDate.now())) {
+                            rowIt.remove(); //Fjerner gamle bookinger
+                        }
+                    }
                     System.out.print(cell.toString() + " ; ");
                 }
                 System.out.println(); // Ny linje etter hver rad
@@ -42,6 +50,7 @@ public class BookingFile {
             System.out.println("Feil ved lesing av fil: " + e.getMessage()); // Feilhåndtering
         }
     }
+
 
     public void writeSheetData(XSSFSheet sheet, ArrayList<ArrayList<Object>> bookingList){
 
