@@ -64,8 +64,8 @@ public class BookingSystem {
 
     public static void main(String[] args) {
 
-        LocalDate startDate = LocalDate.of(2024, 3, 18);
-        LocalDate endDate = LocalDate.of(2024, 3, 20);
+        LocalDate startDate = LocalDate.of(2025, 10, 18);
+        LocalDate endDate = LocalDate.of(2025, 10, 20);
         BookingSystem system = new BookingSystem();
         
         BookRoom booking1 = new BookRoom("Helene", startDate, endDate,1 , "94839347");
@@ -75,6 +75,10 @@ public class BookingSystem {
         BookRoom booking2 = new BookRoom("Maren", startDate, endDate,1 , "98512345");
         booking2.findRoom();
         booking2.addNewBooking(system);
+
+        BookRoom booking3 = new BookRoom("Karoline", startDate, endDate,2 , "98512345");
+        booking3.findRoom();
+        booking3.addNewBooking(system);
 
         BookingFile file = new BookingFile();
         system.writeToFile(file);

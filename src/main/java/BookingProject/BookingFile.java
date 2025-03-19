@@ -2,11 +2,14 @@ package BookingProject;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.xssf.usermodel.*;
@@ -17,6 +20,8 @@ import org.apache.poi.ss.usermodel.DateUtil;
 public class BookingFile {
 
     public void readFromFile(String filename) {
+
+        boolean hasChanges = false;
 
         try (FileInputStream fis = new FileInputStream(new File(filename));
                 XSSFWorkbook workbook = new XSSFWorkbook(fis)) {
@@ -36,12 +41,24 @@ public class BookingFile {
                         LocalDate dato = cell.getDateCellValue().toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDate();
 
                         if (dato.isBefore(LocalDate.now())) {
-                            rowIt.remove(); //Fjerner gamle bookinger
+                            sheet.removeRow(row);
+                            hasChanges = true;
                         }
                     }
                     System.out.print(cell.toString() + " ; ");
                 }
                 System.out.println(); // Ny linje etter hver rad
+            }
+
+            if (hasChanges) {
+                try (FileOutputStream fos = new FileOutputStream(filename)){
+                    workbook.write(fos);
+                }
+                System.out.println("Oppdatering fullført, gamle rader er fjernet");
+                
+            }
+            else{
+                System.out.println("Ingen endringer ble gjort");
             }
 
         } catch (IOException e) {
