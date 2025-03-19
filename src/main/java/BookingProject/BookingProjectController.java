@@ -50,6 +50,7 @@ public class BookingProjectController {
         System.out.println("Bestillingen er gjennomført!");
     }
 
+    // metode for å skrive til og lese fra fil. vise bookinger i appen
     public void showBookings() {
         System.out.println("Bookinger:");
         BookingFile file = new BookingFile();
