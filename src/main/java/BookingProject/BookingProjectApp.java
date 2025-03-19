@@ -26,6 +26,6 @@ public class BookingProjectApp extends Application { // extende med Application 
     }
 
     public static void main(String[] args) {
-        launch(args); // Starter applikasjonen
+        Application.launch(args); // Starter applikasjonen
     }
 }
