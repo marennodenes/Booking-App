@@ -6,13 +6,13 @@ import java.util.Scanner;
 public class BookingProjectController {
     // håndterer logikken for å lage bookinger
 
-    // instans av BookingSystem for å håndtere bookinger
+    
     private BookingSystem bookingSystem;
 
-    // Kontruktør som tar inn en instans av Bookingsystem
     public BookingProjectController(BookingSystem bookingSystem) {
         this.bookingSystem = bookingSystem;
     }
+
 
     // metode for å ta imot og behandle en ny bestilling. Simulerer en brukerinput
     public void makeBooking() {
@@ -52,6 +52,8 @@ public class BookingProjectController {
 
     public void showBookings() {
         System.out.println("Bookinger:");
-        writeToFile();
+        BookingFile file = new BookingFile();
+        bookingSystem.writeToFile(file); // skriver til fil
+        file.readFromFile("Bookings.xlsx"); // leser fra fil og viser i appen
     }
 }

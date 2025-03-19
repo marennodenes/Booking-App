@@ -27,10 +27,7 @@ public class BookingProjectApp {
             switch (choice) {
                 case "1" -> controller.makeBooking();
 
-                case "2" -> {
-                    System.out.println("Bookinger:");
-                    
-                }
+                case "2" -> controller.showBookings();
 
                 case "3" -> {
                     System.out.println("Avslutter");
