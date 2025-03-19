@@ -12,21 +12,19 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class BookingSystem {
 
-    protected ArrayList<ArrayList<Object>> olderbookings = new ArrayList<>(); //2D liste med bookings
-    protected ArrayList<ArrayList<Object>> futurebookings = new ArrayList<>(); //2D liste med bookings
-
-    private BookingFile file = new BookingFile();
+    protected ArrayList<ArrayList<Object>> bookings = new ArrayList<>(); //2D liste med bookings
 
     public void addBooking(ArrayList<Object> booking){ //legger til booking i futurebookings
 
-        futurebookings.add(booking);
+        checkDate();
+        bookings.add(booking);
     }
 
     public void checkDate(){ //Bruker når man henter på fil
 
         LocalDate today = LocalDate.now();
 
-        Iterator<ArrayList<Object>> iterator = futurebookings.iterator(); //itererer over futurebookings
+        Iterator<ArrayList<Object>> iterator = bookings.iterator(); //itererer over futurebookings
 
         while (iterator.hasNext()) {
 
@@ -36,30 +34,24 @@ public class BookingSystem {
             if (endDate.isBefore(today)) {
                 System.out.println("Bestilling " + list 
                 + " er fjernet fra kommende bookinger nå lagt til i gamle bestillinger");
-                olderbookings.add(list);
-                futurebookings.remove(list); 
+                bookings.remove(list); 
             }
 
         }
     }
 
-    public ArrayList<ArrayList<Object>> getOlderbookings() {
-        return olderbookings;
+    public ArrayList<ArrayList<Object>> getBookings() {
+        System.out.println(bookings);
+        return bookings;
     }
 
-    public ArrayList<ArrayList<Object>> getFuturebookings() {
-        System.out.println(futurebookings);
-        return futurebookings;
-    }
-
-    public void writeToFile(){
+    public void writeToFile(BookingFile file){
 
         try (Workbook workbook = new XSSFWorkbook()) {
-            XSSFSheet futureSheet = (XSSFSheet) workbook.createSheet("FutureBookings");
-            XSSFSheet olderSheet = (XSSFSheet) workbook.createSheet("OlderBookings");
+            XSSFSheet sheet = (XSSFSheet) workbook.createSheet("FutureBookings");
 
-            file.writeSheetData(futureSheet, futurebookings);
-            file.writeSheetData(olderSheet, olderbookings);
+            checkDate();
+            file.writeSheetData(sheet, bookings);
 
             try (FileOutputStream fileOut = new FileOutputStream("Bookings.xlsx")) {
                 workbook.write(fileOut);
@@ -84,7 +76,11 @@ public class BookingSystem {
         booking2.findRoom();
         booking2.addNewBooking(system);
 
-        system.writeToFile();
+        BookingFile file = new BookingFile();
+        system.writeToFile(file);
+
+        file.readFromFile("Bookings.xlsx");
+        
     }
     
 }
