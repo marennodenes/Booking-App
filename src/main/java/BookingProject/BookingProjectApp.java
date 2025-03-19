@@ -19,25 +19,27 @@ public class BookingProjectApp {
         while (running) { // 'while true'
             System.out.println("\nVelkommen! Her kan du legge inn bookingen din.");
             System.out.println("1: Opprett en booking");
-            System.out.println("2: Avslutt");
+            System.out.println("2: Se bookinger. (KUN for ansatte)");
+            System.out.println("3: Avslutt");
 
             String choice = scanner.nextLine();
 
             switch (choice) {
-                case "1" :
-                    controller.makeBooking();
-                    break;
+                case "1" -> controller.makeBooking();
 
-                case "2" :
-                    break;
+                case "2" -> {
+                    System.out.println("Bookinger:");
+                }
 
-                default:
-                    System.out.println("Avslutter applikasjonen");
-                    break;
+                case "3" -> {
+                    System.out.println("Avslutter");
+                    running = false;
+                }
+
+                default -> System.out.println("Ugyldig valg. Vennligst prøv igjen.");
             }
         }
+        // lukk scanner
+        scanner.close();
     }
-
-    // lukk scanner
-    scanner.close();
 }
