@@ -1,34 +1,26 @@
 package BookingProject;
 
-import javafx.application.Application;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
 
-public class BookingProjectController extends Application { // extende med Application betyr at klassen vil håndtere JavaFX-applikasjonen
+public class BookingProjectController { 
 
     private BookingSystem bookingSystem;
-    public BookingProjectController(BookingSystem bookingSystem) {
+    public BookingProjectController() {
         this.bookingSystem = bookingSystem;
     }
 
+    // switche mellom de ulike sidene i sceneBuilder
+    // referanser til de ulike 'sidene'
     @FXML
     private AnchorPane anchor1, anchor2;
-
+    // metode for å bytte til den andre siden, anchor2
     @FXML
     private void switchToAnchor2() {
         anchor1.setVisible(false);
         anchor2.setVisible(true);
     }
-
-    @FXML
-    private void switchToAnchor1() {
-        anchor1.setVisible(true);
-        anchor2.setVisible(false);
-    }
-
+    // metode for å åpne excelfilen med bookinger
     @FXML
     private void switchToExcelFile() {
         anchor1.setVisible(false);
@@ -39,25 +31,9 @@ public class BookingProjectController extends Application { // extende med Appli
         file.readFromFile("Bookings.xlsx"); // leser fra fil og viser i appen
     }
 
-    @Override
-    public void start(Stage primaryStage) throws Exception {
-        // Last inn FXML-filen
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/BookingProject/App.fxml"));
-        
-        // Sett opp controller
-        loader.setController(new BookingProjectController());
-
-        // Hent root (AnchorPane) fra FXML
-        AnchorPane root = loader.load();
-
-        // Sett scenen
-        Scene scene = new Scene(root);
-        primaryStage.setScene(scene);
-        primaryStage.setTitle("Booking System");
-        primaryStage.show();
-    }
-
-    public static void main(String[] args) {
-        launch(args);
+    // metode for å gjøre en booking 
+    @FXML
+    private void makeBooking() {
+        switchToAnchor2();  // Bytt til bekreftelsessiden når bookingen er gjort
     }
 }
