@@ -38,14 +38,15 @@ public class BookRoom{
 
     // finner ut hvilket rom som passer for bestillingen mtp. antall gjester
     public void findRoom() {
+
         if (this.numberOfGuests == 1) {
             this.typeOfRoom = new SingleRoom();
             this.selectedRoom = "Single room";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
             }
-
-        else if (this.numberOfGuests > 1 && this.numberOfGuests >= 3) {
+        }
+        else if (this.numberOfGuests > 1 && this.numberOfGuests <= 3) {
             this.typeOfRoom = new DoubleRoom();
             this.selectedRoom = "Double room";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
@@ -65,7 +66,6 @@ public class BookRoom{
             throw new IllegalArgumentException("For mange personer for én bestilling. Del opp bestillingen.");
         }
     } 
-    }
 
     // adder bookingen i BookingSystem
     public void addNewBooking(BookingSystem system) {

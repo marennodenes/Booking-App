@@ -12,12 +12,15 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class BookingSystem {
 
+    protected BookingFile file = new BookingFile();
+
     protected ArrayList<ArrayList<Object>> bookings = new ArrayList<>(); //2D liste med bookings
 
     public void addBooking(ArrayList<Object> booking){ //legger til booking i futurebookings
 
-        checkDate();
         bookings.add(booking);
+        checkDate();
+        writeToFile();
     }
 
     public void checkDate(){ //Bruker når man henter på fil
@@ -32,9 +35,8 @@ public class BookingSystem {
             LocalDate endDate = (LocalDate) list.get(2);
    
             if (endDate.isBefore(today)) {
-                System.out.println("Bestilling " + list 
-                + " er fjernet fra kommende bookinger nå lagt til i gamle bestillinger");
-                bookings.remove(list); 
+                System.out.println("Bestillingen: " + list + " har gått ut på dato og er slettet fra lister");
+                iterator.remove(); 
             }
 
         }
@@ -45,13 +47,13 @@ public class BookingSystem {
         return bookings;
     }
 
-    public void writeToFile(BookingFile file){
+    public void writeToFile(){
 
         try (Workbook workbook = new XSSFWorkbook()) {
             XSSFSheet sheet = (XSSFSheet) workbook.createSheet("FutureBookings");
 
             checkDate();
-            file.writeSheetData(sheet, bookings);
+            getFile().writeSheetData(sheet, bookings);
 
             try (FileOutputStream fileOut = new FileOutputStream("Bookings.xlsx")) {
                 workbook.write(fileOut);
@@ -62,28 +64,50 @@ public class BookingSystem {
         }
     }
 
+    public void openSystem(){
+        this.writeToFile();
+        getFile().readFromFile();
+    }
+
+    public void transformDate(){
+
+
+
+    }
+
+    public BookingFile getFile(){
+        return this.file;
+    }
+
     public static void main(String[] args) {
 
-        LocalDate startDate = LocalDate.of(2025, 10, 18);
-        LocalDate endDate = LocalDate.of(2025, 10, 20);
         BookingSystem system = new BookingSystem();
         
-        BookRoom booking1 = new BookRoom("Helene", startDate, endDate,1 , "94839347");
+        LocalDate startDateB1 = LocalDate.of(2025, 10, 18);
+        LocalDate endDateB1 = LocalDate.of(2025, 10, 20);
+        BookRoom booking1 = new BookRoom("Helene", startDateB1, endDateB1,1 , "94839347");
         booking1.findRoom();
         booking1.addNewBooking(system);
 
-        BookRoom booking3 = new BookRoom("Karoline", startDate, endDate,2 , "98512345");
+        LocalDate startDateB2 = LocalDate.of(2025, 1, 12);
+        LocalDate endDateB2 = LocalDate.of(2025, 1, 14);
+        BookRoom booking3 = new BookRoom("Karoline", startDateB2, endDateB2,3 , "98512345");
         booking3.findRoom();
         booking3.addNewBooking(system);
 
-        BookRoom booking2 = new BookRoom("Maren", startDate, endDate,1 , "98512345");
+        LocalDate startDateB3 = LocalDate.of(2025, 12, 12);
+        LocalDate endDateB3 = LocalDate.of(2025, 12, 14);
+        BookRoom booking2 = new BookRoom("Maren", startDateB3, endDateB3,6 , "98512345");
         booking2.findRoom();
         booking2.addNewBooking(system);
 
-        BookingFile file = new BookingFile();
-        system.writeToFile(file);
+        LocalDate startDateB4 = LocalDate.of(2025, 1, 12);
+        LocalDate endDateB4 = LocalDate.of(2025, 1, 14);
+        BookRoom booking4 = new BookRoom("Brede", startDateB4, endDateB4,2 , "98512345");
+        booking4.findRoom();
+        booking4.addNewBooking(system);
 
-        file.readFromFile();
+        system.openSystem();
         
     }
     
