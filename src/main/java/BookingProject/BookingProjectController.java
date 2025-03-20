@@ -83,6 +83,6 @@ public class BookingProjectController {
         // skriver ut excel-filen
         BookingFile file = new BookingFile();
         bookingSystem.writeToFile(file); // skriver til fil
-        file.readFromFile("Bookings.xlsx"); // leser fra fil og viser i appen
+        file.readFromFile(); // leser fra fil og viser i appen
     }
 }
