@@ -2,81 +2,18 @@ package BookingProject;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 
 import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.*;
 
 import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.DateUtil;
 
 public class BookingFile {
 
-    // public void readFromFile(String filename) {
-
-    //     boolean hasChanges = false;
-
-    //     try (FileInputStream fis = new FileInputStream(new File(filename));
-    //             XSSFWorkbook workbook = new XSSFWorkbook(fis)) {
-
-    //         XSSFSheet sheet = workbook.getSheetAt(0); // første side
-
-    //         // Itererer gjennom rader
-    //         Iterator<Row> rowIt = sheet.iterator();
-    //         while (rowIt.hasNext()) {
-    //             Row row = rowIt.next();
-
-    //             // Itererer gjennom celler i en rad
-    //             Iterator<Cell> cellIterator = row.cellIterator();
-    //             while (cellIterator.hasNext()) {
-    //                 Cell cell = cellIterator.next();
-
-    //                     if (cell != null && cell.getColumnIndex() == 2) {
-
-                            
-
-
-    //                         System.out.println(cell + " test");
-    //                         LocalDateTime dato = cell.getDateCellValue().toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDateTime();
-    
-    //                         if (dato.isBefore(LocalDateTime.now())) {
-    //                             sheet.removeRow(row);
-    //                             hasChanges = true;
-    //                         }
-    //                     }
-    
-    //                 }
-
-                    
-    //                 System.out.print(cell.toString() + " ; ");
-    //             }
-    //             System.out.println(); // Ny linje etter hver rad
-    //         }
-
-    //         if (hasChanges) {
-    //             try (FileOutputStream fos = new FileOutputStream(filename)){
-    //                 workbook.write(fos);
-    //             }
-    //             System.out.println("Oppdatering fullført, gamle rader er fjernet");
-                
-    //         }
-    //         else{
-    //             System.out.println("Ingen endringer ble gjort");
-    //         }
-
-    //     } catch (IOException e) {
-    //         System.out.println("Feil ved lesing av fil: " + e.getMessage()); // Feilhåndtering
-    //     }
-    // }
 
     public List<String> readFromFile(){
 
