@@ -72,18 +72,18 @@ public class BookingSystem {
         booking1.findRoom();
         booking1.addNewBooking(system);
 
-        BookRoom booking2 = new BookRoom("Maren", startDate, endDate,1 , "98512345");
-        booking2.findRoom();
-        booking2.addNewBooking(system);
-
         BookRoom booking3 = new BookRoom("Karoline", startDate, endDate,2 , "98512345");
         booking3.findRoom();
         booking3.addNewBooking(system);
 
+        BookRoom booking2 = new BookRoom("Maren", startDate, endDate,1 , "98512345");
+        booking2.findRoom();
+        booking2.addNewBooking(system);
+
         BookingFile file = new BookingFile();
         system.writeToFile(file);
 
-        file.readFromFile("Bookings.xlsx");
+        file.readFromFile();
         
     }
     
