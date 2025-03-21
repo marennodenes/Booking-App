@@ -81,8 +81,7 @@ public class BookingProjectController {
         anchor1.setVisible(false);
         anchor2.setVisible(false);
         // skriver ut excel-filen
-        BookingFile file = new BookingFile();
-        bookingSystem.writeToFile(file); // skriver til fil
-        file.readFromFile(); // leser fra fil og viser i appen
+        BookingSystem system = new BookingSystem();
+        system.openSystem();
     }
 }
