@@ -69,12 +69,6 @@ public class BookingSystem {
         getFile().readFromFile();
     }
 
-    public void transformDate(){
-
-
-
-    }
-
     public BookingFile getFile(){
         return this.file;
     }
