@@ -21,7 +21,7 @@ public class RoomTest {
     
     // selectedRoom, endrer i antallet på availibleRoomsCount
     @Test
-    void testAvailibleRoomsCount() {
+    void testAvailableRoomsCount() {
         // Første sjekk: tilgjengelige rom skal være 20
         assertEquals(20, singleRoom.avilableRoomsCount());
 
