@@ -6,5 +6,6 @@ public interface Room{
     public int getNumberOfRooms();
     public int avilableRoomsCount();
     public void selectedRoom();
+    public void setNumberofRooms(int number);
     
 }

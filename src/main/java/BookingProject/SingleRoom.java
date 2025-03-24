@@ -26,6 +26,13 @@ public class SingleRoom implements Room{
         avilableRoomsCount --;
     }
 
+    @Override
+    public void setNumberofRooms(int number) {
+        this.avilableRoomsCount = number;
+    }
+
+    
+
     
     
 }
