@@ -12,6 +12,7 @@ public class BookRoom{
     private int numberOfGuests;
     private String phoneNumber;
 
+
     private ArrayList<Object> newBooking = new ArrayList<>();
 
     // konstruktør
@@ -101,6 +102,35 @@ public class BookRoom{
 
     public String getPhoneNumber() {
         return phoneNumber;
+    }
+
+    public void setTypeOfRoom(Room typeOfRoom) {
+        this.typeOfRoom = typeOfRoom;
+    }
+
+    public void setSelectedRoom(String selectedRoom) {
+        findRoom();
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
+
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
+    }
+
+    public void setNumberOfGuests(int numberOfGuests) {
+        this.numberOfGuests = numberOfGuests;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        checkPhoneNumber(phoneNumber);
+        this.phoneNumber = phoneNumber;
     }
 
 }
