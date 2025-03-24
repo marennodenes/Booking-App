@@ -2,7 +2,10 @@ package BookingProject;
 
 import java.io.File;
 import java.time.LocalDate;
+import java.util.List;
 
+import org.junit.jupiter.api.AfterAll;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,6 +16,7 @@ public class BookingFileTest {
     public void setUp() {
         bookingSystem = new BookingSystem();
         File testFile = new File("testBookings.xlsx");
+        // sjekker at filen er tom fra før av
         if (testFile.exists()) {
             testFile.delete();
         }
@@ -27,11 +31,25 @@ public class BookingFileTest {
         booking1.findRoom();
         booking1.addNewBooking(bookingSystem);
 
-        // Bruk metoden openSystem() fra BookingSystem.java som håndterer både skriving til og lesing fra fil
+        // bruker metoden openSystem() fra BookingSystem.java som håndterer både skriving til og lesing fra fil
         bookingSystem.openSystem();
 
-        // Les data fra fil og sjekk at den er riktig
+        // les data fra fil og sjekk at den er riktig
         List<String> formattedData = bookingSystem.getFile().readFromFile();
         
+        // sjekker at dataen er korrekt, hvis ikke skrives en mld
+        assertTrue(formattedData.size() > 0, "Filinnholdet skal ikke være tomt.");
+        assertTrue(formattedData.get(0).contains("Maren"), "Dataen skal inneholde 'John Doe'.");
+        assertTrue(formattedData.get(0).contains("2025-10-18"), "Dataen skal inneholde '2025-10-18'.");
+        assertTrue(formattedData.get(0).contains("2025-10-20"), "Dataen skal inneholde '2025-10-20'.");
+    }
+
+    @AfterAll
+    public void tømTestfil() {
+        // Slett testfilen etter hver test slik at den alltid starter tom
+        File testFile = new File("testBookings.xlsx");
+        if (testFile.exists()) {
+            testFile.delete();
+        }
     }
 }
