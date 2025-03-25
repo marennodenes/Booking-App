@@ -72,7 +72,6 @@ public class BookingProjectController {
         BookRoom booking = new BookRoom(name, startDate, endDate, numberOfGuests, phoneNumberInput, system);
         booking.findRoom();
         booking.addNewBooking(system);
-
         switchToAnchor2();  // Bytt til bekreftelsessiden når bookingen er gjort
     }
 
@@ -84,5 +83,11 @@ public class BookingProjectController {
         // skriver ut excel-filen
         BookingSystem system = new BookingSystem();
         system.openSystem();
+    }
+
+    public static void main(String[] args) {
+        
+        BookingProjectController controller = new BookingProjectController();
+        controller.makeBooking();
     }
 }
