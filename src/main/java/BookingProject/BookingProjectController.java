@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
@@ -27,7 +26,7 @@ public class BookingProjectController {
     private TextField phoneNumberField;
 
     @FXML
-    private ChoiceBox<Integer> numberOfGuestsInput;
+    private TextField numberOfGuestInput;
 
     @FXML
     private TextField bekreftetBookingTextField;
@@ -54,8 +53,9 @@ public class BookingProjectController {
         // Hent inn data fra brukergrensesnittet
         String name = nameField.getText();
         String phoneNumber = phoneNumberField.getText();
-        Integer numberOfGuests = numberOfGuestsInput.getValue();
-        if (name.isEmpty() || phoneNumber.isEmpty() || numberOfGuests == null || startDateInput.getValue() == null || endDateInput.getValue() == null) {
+        String numberOfGuest = numberOfGuestInput.getText();
+        Integer numberOfGuests = Integer.valueOf(numberOfGuest);
+        if (name.isEmpty() || phoneNumber.isEmpty() || numberOfGuestInput == null || startDateInput.getValue() == null || endDateInput.getValue() == null) {
             // Bruker Alert slik at feilmeldingen synes for brukeren
             Alert alert = new Alert(AlertType.ERROR);
             alert.setTitle("Feil");
@@ -68,7 +68,7 @@ public class BookingProjectController {
         LocalDate endDate = endDateInput.getValue();
         
         // Lager et nytt BookRoom-objekt
-        BookRoom booking = new BookRoom(name, startDate, endDate, numberOfGuests, phoneNumber);
+        BookRoom booking = new BookRoom(name, startDate, endDate, numberOfGuests, phoneNumber, bookingSystem);
         booking.findRoom();
         booking.addNewBooking(bookingSystem);
 
