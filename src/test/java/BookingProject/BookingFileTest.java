@@ -1,12 +1,8 @@
 package BookingProject;
 
-import java.io.File;
 import java.time.LocalDate;
 import java.util.List;
-
-import org.junit.jupiter.api.AfterAll;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class BookingFileTest {
