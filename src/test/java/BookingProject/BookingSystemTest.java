@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 public class BookingSystemTest {
 
     private BookingSystem system = new BookingSystem();
-    private BookRoom booking = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432");
+    private BookRoom booking = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432",system);
 
     @Test
     public void testAddBooking(){

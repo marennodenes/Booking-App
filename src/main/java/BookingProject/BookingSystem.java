@@ -13,6 +13,21 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 public class BookingSystem {
 
     protected BookingFile file = new BookingFile();
+    private Suite suite = new Suite();
+    private DoubleRoom doubleRoom = new DoubleRoom();
+    private SingleRoom singleRoom = new SingleRoom();
+
+    public Suite getSuite() {
+        return suite;
+    }
+
+    public DoubleRoom getDoubleRoom() {
+        return doubleRoom;
+    }
+
+    public SingleRoom getSingleRoom() {
+        return singleRoom;
+    }
 
     protected ArrayList<ArrayList<Object>> bookings = new ArrayList<>(); //2D liste med bookings
 
@@ -79,25 +94,25 @@ public class BookingSystem {
         
         LocalDate startDateB1 = LocalDate.of(2025, 10, 18);
         LocalDate endDateB1 = LocalDate.of(2025, 10, 20);
-        BookRoom booking1 = new BookRoom("Helene", startDateB1, endDateB1,1 , "94839347");
+        BookRoom booking1 = new BookRoom("Helene", startDateB1, endDateB1,1 , "94839347",system);
         booking1.findRoom();
         booking1.addNewBooking(system);
 
         LocalDate startDateB2 = LocalDate.of(2025, 1, 12);
         LocalDate endDateB2 = LocalDate.of(2025, 1, 14);
-        BookRoom booking3 = new BookRoom("Karoline", startDateB2, endDateB2,3 , "98512345");
+        BookRoom booking3 = new BookRoom("Karoline", startDateB2, endDateB2,3 , "98512345",system);
         booking3.findRoom();
         booking3.addNewBooking(system);
 
         LocalDate startDateB3 = LocalDate.of(2025, 12, 12);
         LocalDate endDateB3 = LocalDate.of(2025, 12, 14);
-        BookRoom booking2 = new BookRoom("Maren", startDateB3, endDateB3,6 , "98512345");
+        BookRoom booking2 = new BookRoom("Maren", startDateB3, endDateB3,6 , "98512345",system);
         booking2.findRoom();
         booking2.addNewBooking(system);
 
         LocalDate startDateB4 = LocalDate.of(2025, 12, 12);
         LocalDate endDateB4 = LocalDate.of(2025, 12, 14);
-        BookRoom booking4 = new BookRoom("Brede", startDateB4, endDateB4,2 , "98512345");
+        BookRoom booking4 = new BookRoom("Brede", startDateB4, endDateB4,2 , "98512345",system);
         booking4.findRoom();
         booking4.addNewBooking(system);
 

@@ -15,7 +15,8 @@ public class BookRoomTest {
 
     @BeforeEach
     void setUp() {
-        booking = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432");
+        system = new BookingSystem();
+        booking = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432",system);
     }
 
 
@@ -27,18 +28,18 @@ public class BookRoomTest {
 
     @Test
     public void testConstructor(){
-        assertThrows(IllegalArgumentException.class, () -> new BookRoom(null, LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432"));
-        assertThrows(IllegalArgumentException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "98765432"));
-        assertThrows(IllegalArgumentException.class, () -> new BookRoom("Test Name", LocalDate.now(), null, 2, "98765432"));
-        assertThrows(IllegalArgumentException.class, () -> new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3),2, null));
+        assertThrows(NullPointerException.class, () -> new BookRoom(null, LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432",system));
+        assertThrows(NullPointerException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "98765432",system));
+        assertThrows(NullPointerException.class, () -> new BookRoom("Test Name", LocalDate.now(), null, 2, "98765432",system));
+        assertThrows(NullPointerException.class, () -> new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3),2, null,system));
     }
 
     @Test
     public void checkPhoneNumber(){
 
-        assertThrows(IllegalArgumentException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "9876888895432"));
+        assertThrows(IllegalArgumentException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "9876888895432",system));
         assertEquals("98765432", booking.getPhoneNumber());
-        assertThrows(IllegalArgumentException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "34567890"));
+        assertThrows(IllegalArgumentException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "34567890",system));
 
     }
 
@@ -60,12 +61,11 @@ public class BookRoomTest {
         booking.findRoom();
         assertTrue(booking.getTypeOfRoom() instanceof Suite);
 
-        SingleRoom singleRoom = new SingleRoom();
-        singleRoom.setNumberofRooms(1);
+        system.getSingleRoom().setNumberofRooms(1);
         booking.setNumberOfGuests(1);
         booking.findRoom();
 
-        assertEquals(0, singleRoom.avilableRoomsCount());
+        assertEquals(0, system.getSingleRoom().avilableRoomsCount());
     }
 
     @Test
