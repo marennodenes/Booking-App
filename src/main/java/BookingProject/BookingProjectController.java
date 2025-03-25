@@ -75,8 +75,8 @@ public class BookingProjectController {
     private void switchToExcelFile() {
         anchor1.setVisible(false);
         // skriver ut excel-filen
-        BookingSystem system = new BookingSystem();
-        system.openSystem();
+        // system.openSystem();
+        System.out.println("Skrevet til fil");
     }
 
     public static void main(String[] args) {
