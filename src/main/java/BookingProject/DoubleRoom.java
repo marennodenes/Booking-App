@@ -2,7 +2,7 @@ package BookingProject;
 
 public class DoubleRoom implements Room{
 
-    private int numberOfGuests = 2;
+    private int numberOfGuests = 3;
     private int numberOfRooms = 20;
     private int avilableRoomsCount = 20;
 
