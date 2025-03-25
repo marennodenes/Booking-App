@@ -8,11 +8,10 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.StackPane;
 
 public class BookingProjectController { 
 
-    private BookingSystem bookingSystem;
+    private BookingSystem system = new BookingSystem();
 
     @FXML
     private TextField Name;
@@ -32,13 +31,6 @@ public class BookingProjectController {
     @FXML
     private TextField bekreftetBookingTextField;
 
-    public BookingProjectController() {
-        this.bookingSystem = new BookingSystem();
-    }
-
-    @FXML
-    private StackPane stackPane;
-
     // switche mellom de ulike sidene i sceneBuilder
     // referanser til de ulike 'sidene'
     @FXML
@@ -53,7 +45,7 @@ public class BookingProjectController {
         anchor1.setVisible(false);
         anchor1.setManaged(false);
         anchor2.setVisible(true);
-        anchor1.setManaged(true);
+        anchor2.setManaged(true);
     }
 
     // metode for å gjøre en booking 
@@ -77,9 +69,9 @@ public class BookingProjectController {
         LocalDate endDate = endDateInput.getValue();
         
         // Lager et nytt BookRoom-objekt
-        BookRoom booking = new BookRoom(name, startDate, endDate, numberOfGuests, phoneNumberInput, bookingSystem);
+        BookRoom booking = new BookRoom(name, startDate, endDate, numberOfGuests, phoneNumberInput, system);
         booking.findRoom();
-        booking.addNewBooking(bookingSystem);
+        booking.addNewBooking(system);
 
         switchToAnchor2();  // Bytt til bekreftelsessiden når bookingen er gjort
     }
