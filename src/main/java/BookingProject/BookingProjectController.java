@@ -53,7 +53,7 @@ public class BookingProjectController {
         anchor1.setVisible(false);
         anchor1.setManaged(false);
         anchor2.setVisible(true);
-        anchor1.setManaged(true);
+        anchor2.setManaged(true);
     }
 
     // metode for å gjøre en booking 
