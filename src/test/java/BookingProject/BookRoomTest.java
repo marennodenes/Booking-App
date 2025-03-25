@@ -1,17 +1,17 @@
 package BookingProject;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.text.DateFormat.Field;
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import java.util.ArrayList;
 
 public class BookRoomTest {
 
     private BookRoom booking;
+    private BookingSystem system;
 
     @BeforeEach
     void setUp() {
@@ -60,8 +60,23 @@ public class BookRoomTest {
         booking.findRoom();
         assertEquals(booking.getTypeOfRoom() instanceof Suite, booking.getTypeOfRoom());
 
-        //Kunne testet at det ble tildelt et annet rom hvis det ikke var ledige rom, men da måtte vi skrevet dette inn 19 ganger
+        SingleRoom singleRoom = new SingleRoom();
+        singleRoom.setNumberofRooms(1);
+        booking.setNumberOfGuests(1);
+        booking.findRoom();
+
+        assertEquals(0, singleRoom.avilableRoomsCount());
     }
 
-    
+    @Test
+    public void testAddNewBooking(){
+
+        system = new BookingSystem();
+        booking.addNewBooking(system);
+        ArrayList<ArrayList<Object>> bookings = system.getBookings();
+        assertEquals(1, bookings.size());
+
+    }
+
+
 }
