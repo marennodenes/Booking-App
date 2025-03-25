@@ -14,7 +14,7 @@ public class BookingProjectController {
     private BookingSystem bookingSystem;
 
     @FXML
-    private TextField nameField;
+    private TextField Name;
 
     @FXML
     private DatePicker startDateInput;
@@ -23,7 +23,7 @@ public class BookingProjectController {
     private DatePicker endDateInput;
 
     @FXML
-    private TextField phoneNumberField;
+    private TextField phoneNumber;
 
     @FXML
     private TextField numberOfGuestInput;
@@ -34,6 +34,9 @@ public class BookingProjectController {
     public BookingProjectController() {
         this.bookingSystem = new BookingSystem();
     }
+
+    // @FXML
+    // private StackPane stackPane;
 
     // switche mellom de ulike sidene i sceneBuilder
     // referanser til de ulike 'sidene'
@@ -51,11 +54,11 @@ public class BookingProjectController {
     @FXML
     private void makeBooking() {
         // Hent inn data fra brukergrensesnittet
-        String name = nameField.getText();
-        String phoneNumber = phoneNumberField.getText();
+        String name = Name.getText();
+        String phoneNumberInput = phoneNumber.getText();
         String numberOfGuest = numberOfGuestInput.getText();
-        Integer numberOfGuests = Integer.valueOf(numberOfGuest);
-        if (name.isEmpty() || phoneNumber.isEmpty() || numberOfGuestInput == null || startDateInput.getValue() == null || endDateInput.getValue() == null) {
+        int numberOfGuests = Integer.parseInt(numberOfGuestInput.getText());
+        if (name.isEmpty() || phoneNumberInput.isEmpty() || numberOfGuest.isEmpty() || startDateInput.getValue() == null || endDateInput.getValue() == null) {
             // Bruker Alert slik at feilmeldingen synes for brukeren
             Alert alert = new Alert(AlertType.ERROR);
             alert.setTitle("Feil");
@@ -68,7 +71,7 @@ public class BookingProjectController {
         LocalDate endDate = endDateInput.getValue();
         
         // Lager et nytt BookRoom-objekt
-        BookRoom booking = new BookRoom(name, startDate, endDate, numberOfGuests, phoneNumber, bookingSystem);
+        BookRoom booking = new BookRoom(name, startDate, endDate, numberOfGuests, phoneNumberInput, bookingSystem);
         booking.findRoom();
         booking.addNewBooking(bookingSystem);
 
