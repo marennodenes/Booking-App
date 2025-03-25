@@ -42,10 +42,14 @@ public class BookingProjectController {
     // metode for å bytte til den andre siden, anchor2
     @FXML
     private void switchToAnchor2() {
+        System.out.println("Bytter til anchor 2");
         anchor1.setVisible(false);
         anchor1.setManaged(false);
         anchor2.setVisible(true);
         anchor2.setManaged(true);
+
+        System.out.println("bytte gjennomført" + anchor2.isVisible());
+        System.out.println("bytte gjennomført" + anchor1.isVisible());
     }
 
     // metode for å gjøre en booking 
