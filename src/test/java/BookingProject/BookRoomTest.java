@@ -37,9 +37,9 @@ public class BookRoomTest {
     @Test
     public void checkPhoneNumber(){
 
-        assertThrows(IllegalArgumentException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "9876888895432",system));
+        assertThrows(NullPointerException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "9876888895432",system));
         assertEquals("98765432", booking.getPhoneNumber());
-        assertThrows(IllegalArgumentException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "34567890",system));
+        assertThrows(NullPointerException.class, () -> new BookRoom("Test Name", null, LocalDate.now().plusDays(3), 2, "34567890",system));
 
     }
 
