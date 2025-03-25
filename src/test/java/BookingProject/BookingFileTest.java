@@ -19,7 +19,7 @@ public class BookingFileTest {
         booking1.addNewBooking(system);
 
         // bruker metoden openSystem() fra BookingSystem.java som håndterer både skriving til og lesing fra fil
-        system.openSystem();
+        system.openSyste m();
 
         // les data fra fil og sjekk at den er riktig
         List<String> formattedData = system.getFile().readFromFile();
