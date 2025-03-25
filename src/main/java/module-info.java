@@ -9,6 +9,6 @@ open module TDT4100_project {
     requires org.apache.poi.ooxml;
     requires org.apache.xmlbeans;
     requires org.apache.commons.compress;
-    requires org.junit.jupiter.api;
+    // requires org.junit.jupiter.api;
 
 }

@@ -18,7 +18,4 @@ public class BookingSystemTest {
         assertEquals(1, system.getBookings().size());
 
     }
-
-    
-    
 }
