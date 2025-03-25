@@ -16,6 +16,8 @@ public class BookingSystem {
     private Suite suite = new Suite();
     private DoubleRoom doubleRoom = new DoubleRoom();
     private SingleRoom singleRoom = new SingleRoom();
+    protected ArrayList<ArrayList<Object>> bookings = new ArrayList<>(); //2D liste med bookings
+
 
     public Suite getSuite() {
         return suite;
@@ -28,8 +30,6 @@ public class BookingSystem {
     public SingleRoom getSingleRoom() {
         return singleRoom;
     }
-
-    protected ArrayList<ArrayList<Object>> bookings = new ArrayList<>(); //2D liste med bookings
 
     public void addBooking(ArrayList<Object> booking){ //legger til booking i futurebookings
 
