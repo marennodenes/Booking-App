@@ -43,6 +43,8 @@ public class BookingProjectController {
     @FXML
     private void switchToAnchor2() {
         System.out.println("Bytter til anchor 2");
+        System.out.println("bytte gjennomført" + anchor2.isVisible());
+        System.out.println("bytte gjennomført" + anchor1.isVisible());
         anchor1.setVisible(false);
         anchor1.setManaged(false);
         anchor2.setVisible(true);
