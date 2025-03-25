@@ -11,14 +11,18 @@ public class BookRoom{
     private LocalDate endDate;
     private int numberOfGuests;
     private String phoneNumber;
-    private Suite suite = new Suite();
-    private DoubleRoom doubleRoom = new DoubleRoom();
-    private SingleRoom singleRoom = new SingleRoom();
+    private BookingSystem system;
 
     private ArrayList<Object> newBooking = new ArrayList<>();
 
     // konstruktør
-    public BookRoom(String name, LocalDate startDate, LocalDate endDate, int numberOfGuests, String phoneNumber) {
+    public BookRoom(String name, LocalDate startDate, LocalDate endDate, int numberOfGuests, String phoneNumber, BookingSystem system) {
+
+        if (name.equals(null)|| startDate.equals(null) || endDate.equals(null) || numberOfGuests == 0|| phoneNumber.equals(null) || system.equals(null)) {
+
+            throw new NullPointerException("You must fill in all of the information");
+            
+        }
         this.name = name;
         this.startDate = startDate;
         this.endDate = endDate;
@@ -26,6 +30,7 @@ public class BookRoom{
 
         checkPhoneNumber(phoneNumber);
         this.phoneNumber = phoneNumber;
+        this.system = system;
     }
 
     private boolean checkPhoneNumber(String phoneNumber) {
@@ -43,14 +48,14 @@ public class BookRoom{
     public void findRoom() {
 
         if (this.numberOfGuests == 1) {
-            this.typeOfRoom = singleRoom;
+            this.typeOfRoom = system.getSingleRoom();
             this.selectedRoom = "Single room";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
             }
         }
         else if (this.numberOfGuests > 1 && this.numberOfGuests <= 3) {
-            this.typeOfRoom = doubleRoom;
+            this.typeOfRoom = system.getDoubleRoom();
             this.selectedRoom = "Double room";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
@@ -58,7 +63,7 @@ public class BookRoom{
         }
 
         else if (this.numberOfGuests > 3 && this.numberOfGuests <= 6) {
-            this.typeOfRoom = suite;
+            this.typeOfRoom = system.getSuite();
             this.selectedRoom = "Suite";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
@@ -135,25 +140,19 @@ public class BookRoom{
         this.phoneNumber = phoneNumber;
     }
 
-    public SingleRoom getSingleRoom(){
-        return this.singleRoom;
-    }
-
-    public DoubleRoom getDoubleRoom(){
-        return this.doubleRoom;
-    }
-
-    public Suite getSuite(){
-        return this.suite;
-    }
 
 
     public static void main(String[] args) {
-        BookRoom booking = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432");
+        BookingSystem system = new BookingSystem();
+        BookRoom booking = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432",system);
         
-        booking.getSingleRoom().setNumberofRooms(1);
+        system.getSingleRoom().setNumberofRooms(2);
         booking.setNumberOfGuests(1);
         booking.findRoom();
+
+        BookRoom booking1 = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432",system);
+        booking1.setNumberOfGuests(1);
+        booking1.findRoom();
     }
 
 }
