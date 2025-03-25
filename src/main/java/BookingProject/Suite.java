@@ -28,6 +28,7 @@ public class Suite implements Room{
 
     @Override
     public void setNumberofRooms(int number) {
+        this.numberOfRooms = number;
         this.avilableRoomsCount = number;
     }
 
