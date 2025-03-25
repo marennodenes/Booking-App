@@ -11,7 +11,9 @@ public class BookRoom{
     private LocalDate endDate;
     private int numberOfGuests;
     private String phoneNumber;
-
+    private Suite suite = new Suite();
+    private DoubleRoom doubleRoom = new DoubleRoom();
+    private SingleRoom singleRoom = new SingleRoom();
 
     private ArrayList<Object> newBooking = new ArrayList<>();
 
@@ -41,14 +43,14 @@ public class BookRoom{
     public void findRoom() {
 
         if (this.numberOfGuests == 1) {
-            this.typeOfRoom = new SingleRoom();
+            this.typeOfRoom = singleRoom;
             this.selectedRoom = "Single room";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
             }
         }
         else if (this.numberOfGuests > 1 && this.numberOfGuests <= 3) {
-            this.typeOfRoom = new DoubleRoom();
+            this.typeOfRoom = doubleRoom;
             this.selectedRoom = "Double room";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
@@ -56,7 +58,7 @@ public class BookRoom{
         }
 
         else if (this.numberOfGuests > 3 && this.numberOfGuests <= 6) {
-            this.typeOfRoom = new Suite();
+            this.typeOfRoom = suite;
             this.selectedRoom = "Suite";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();
@@ -131,6 +133,27 @@ public class BookRoom{
     public void setPhoneNumber(String phoneNumber) {
         checkPhoneNumber(phoneNumber);
         this.phoneNumber = phoneNumber;
+    }
+
+    public SingleRoom getSingleRoom(){
+        return this.singleRoom;
+    }
+
+    public DoubleRoom getDoubleRoom(){
+        return this.doubleRoom;
+    }
+
+    public Suite getSuite(){
+        return this.suite;
+    }
+
+
+    public static void main(String[] args) {
+        BookRoom booking = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432");
+        
+        booking.getSingleRoom().setNumberofRooms(1);
+        booking.setNumberOfGuests(1);
+        booking.findRoom();
     }
 
 }

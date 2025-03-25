@@ -48,17 +48,17 @@ public class BookRoomTest {
         //Test 1 guest gives single room
         booking.setNumberOfGuests(1);
         booking.findRoom();
-        assertEquals(booking.getTypeOfRoom() instanceof SingleRoom, booking.getTypeOfRoom());
+        assertTrue(booking.getTypeOfRoom() instanceof SingleRoom);
 
         //Test that 2 guest gives double room
         booking.setNumberOfGuests(2);
         booking.findRoom();
-        assertEquals(booking.getTypeOfRoom() instanceof DoubleRoom, booking.getTypeOfRoom());
+        assertTrue(booking.getTypeOfRoom() instanceof DoubleRoom);
 
         //Test that 3 guest gives suite
-        booking.setNumberOfGuests(3);
+        booking.setNumberOfGuests(4);
         booking.findRoom();
-        assertEquals(booking.getTypeOfRoom() instanceof Suite, booking.getTypeOfRoom());
+        assertTrue(booking.getTypeOfRoom() instanceof Suite);
 
         SingleRoom singleRoom = new SingleRoom();
         singleRoom.setNumberofRooms(1);
