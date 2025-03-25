@@ -8,6 +8,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
 
 public class BookingProjectController { 
 
@@ -35,19 +36,24 @@ public class BookingProjectController {
         this.bookingSystem = new BookingSystem();
     }
 
-    // @FXML
-    // private StackPane stackPane;
+    @FXML
+    private StackPane stackPane;
 
     // switche mellom de ulike sidene i sceneBuilder
     // referanser til de ulike 'sidene'
     @FXML
-    private AnchorPane anchor1, anchor2;
+    private AnchorPane anchor1;
+
+    @FXML
+    private AnchorPane anchor2;
 
     // metode for å bytte til den andre siden, anchor2
     @FXML
     private void switchToAnchor2() {
         anchor1.setVisible(false);
+        anchor1.setManaged(false);
         anchor2.setVisible(true);
+        anchor1.setManaged(true);
     }
 
     // metode for å gjøre en booking 
