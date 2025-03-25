@@ -140,6 +140,11 @@ public class BookRoom{
         this.phoneNumber = phoneNumber;
     }
 
+    @Override
+    public String toString() {
+        return "Name: " + name + ", Start Date: " + startDate + ", End Date: " + endDate + 
+               ", Number of Guests: " + numberOfGuests + ", Phone: " + phoneNumber;
+    }
 
 
     public static void main(String[] args) {
