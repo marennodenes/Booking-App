@@ -9,8 +9,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<StackPane fx:id="stackPane" xmlns:fx="http://javafx.com/fxml/1" fx:controller="BookingProject.BookingProjectController">
-   <children>
    <AnchorPane fx:id="anchor1" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: ADD8E6;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="BookingProject.BookingProjectController">
       <children>
          <Label layoutX="139.0" layoutY="30.0" text="Maren &amp; Helenes Hotel" textFill="#30375b">
@@ -53,10 +51,8 @@
                <Font size="16.0" />
             </font>
          </Button>
-      </children>
-   </AnchorPane>
 
-   <AnchorPane fx:id="anchor2" layoutX="0.0" layoutY="0.0" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: ADD8E6;" visible="false">
+         <AnchorPane fx:id="anchor2" layoutX="0.0" layoutY="0.0" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: ADD8E6;" visible="false">
       <children>
          <TextField fx:id="BekreftetBooking" layoutX="73.0" layoutY="118.0" prefHeight="35.0" prefWidth="476.0" text="Din booking er bekreftet. Vi gleder oss til å ha deg på besøk!">
          <font>
@@ -66,8 +62,11 @@
          <Hyperlink layoutX="454.0" layoutY="387.0" onAction="#switchToExcelFile" text="For ansatte, se oversikt -&gt;" />
       </children>
    </AnchorPane>
-   </children>
-</StackPane>
+      </children>
+   </AnchorPane>
+
+   
+
    
 
 
