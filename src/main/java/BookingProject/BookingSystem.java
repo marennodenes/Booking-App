@@ -95,8 +95,8 @@ public class BookingSystem {
         booking2.findRoom();
         booking2.addNewBooking(system);
 
-        LocalDate startDateB4 = LocalDate.of(2025, 1, 12);
-        LocalDate endDateB4 = LocalDate.of(2025, 1, 14);
+        LocalDate startDateB4 = LocalDate.of(2025, 12, 12);
+        LocalDate endDateB4 = LocalDate.of(2025, 12, 14);
         BookRoom booking4 = new BookRoom("Brede", startDateB4, endDateB4,2 , "98512345");
         booking4.findRoom();
         booking4.addNewBooking(system);
