@@ -1,0 +1,96 @@
+// {
+//     // Use IntelliSense to learn about possible attributes.
+//     // Hover to view descriptions of existing attributes.
+//     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+//     "version": "0.2.0",
+//     "configurations": [
+//         {
+//             "type": "java",
+//             "name": "Current File",
+//             "request": "launch",
+//             "mainClass": "${file}"
+//         },
+//         {
+//             "type": "java",
+//             "name": "BookRoom",
+//             "request": "launch",
+//             "mainClass": "TDT4100_project/BookingProject.BookRoom",
+//             "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+//         },
+//         {
+//             "type": "java",
+//             "name": "BookingProjectApp",
+//             "request": "launch",
+//             "mainClass": "TDT4100_project/BookingProject.BookingProjectApp",
+//             "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+//         },
+//         // {
+//         //     "type": "java",
+//         //     "name": "BookingProjectController",
+//         //     "request": "launch",
+//         //     "mainClass": "TDT4100_project/BookingProject.BookingProjectController",
+//         //     "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+//         // },
+//         {
+//             "type": "java",
+//             "name": "BookingSystem",
+//             "request": "launch",
+//             "mainClass": "TDT4100_project/BookingProject.BookingSystem",
+//             "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+//         },
+//         {
+//             "type": "java",
+//             "name": "ExampleProjectApp",
+//             "request": "launch",
+//             "mainClass": "TDT4100_project/exampleproject.ExampleProjectApp",
+//             "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+//         }
+//     ]
+// }
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "BookingSystem",
+            "request": "launch",
+            "mainClass": "TDT4100_project/BookingProject.BookingSystem",
+            "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+        },
+        {
+            "type": "java",
+            "name": "BookingProjectApp",
+            "request": "launch",
+            "mainClass": "TDT4100_project/BookingProject.BookingProjectApp",
+            "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+        },
+        {
+            "type": "java",
+            "name": "BookingProjectController",
+            "request": "launch",
+            "mainClass": "TDT4100_project/BookingProject.BookingProjectController",
+            "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "BookingProjectApp",
+            "request": "launch",
+            "mainClass": "BookingProject.BookingProjectApp",
+            "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+        },
+        {
+            "type": "java",
+            "name": "BookingSystem",
+            "request": "launch",
+            "mainClass": "BookingProject.BookingSystem",
+            "projectName": "tdt4100_v2024_prosjekt_boilerplate"
+        }
+    ]
+}
