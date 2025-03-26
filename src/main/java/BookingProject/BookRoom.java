@@ -48,7 +48,7 @@ public class BookRoom{
     public void findRoom() {
 
         if (this.numberOfGuests == 1) {
-            this.typeOfRoom = system.getSingleRoom();
+            this.typeOfRoom = system.getSingleRoom(); //her skjer det noe rart
             this.selectedRoom = "Single room";
             if (this.typeOfRoom.avilableRoomsCount() > 0) {
                 this.typeOfRoom.selectedRoom();

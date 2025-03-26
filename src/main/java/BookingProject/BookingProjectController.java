@@ -48,8 +48,6 @@ public class BookingProjectController {
     public void makeBooking() {
         // Hent inn data fra brukergrensesnittet
 
-        System.out.println("kaller ikke på denne");
-
         String name = Name.getText();
         String phoneNumberInput = phoneNumber.getText();
         String numberOfGuest = numberOfGuestInput.getText();
