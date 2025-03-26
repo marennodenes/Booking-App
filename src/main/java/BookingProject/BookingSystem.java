@@ -116,6 +116,12 @@ public class BookingSystem {
         booking4.findRoom();
         booking4.addNewBooking(system);
 
+        LocalDate startDateB5 = LocalDate.of(2025, 12, 12);
+        LocalDate endDateB5 = LocalDate.of(2025, 12, 14);
+        BookRoom booking5 = new BookRoom("Sasha", startDateB5, endDateB5,2 , "98512345",system);
+        booking5.findRoom();
+        booking5.addNewBooking(system);
+
         system.openSystem();
         
     }

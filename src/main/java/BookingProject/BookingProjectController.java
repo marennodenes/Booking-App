@@ -40,12 +40,16 @@ public class BookingProjectController {
     @FXML
     private void confirmVisible() {
         BekreftetBooking.setVisible(true);
+
     }
 
     // metode for å gjøre en booking 
     @FXML
-    private void makeBooking() {
+    public void makeBooking() {
         // Hent inn data fra brukergrensesnittet
+
+        System.out.println("kaller ikke på denne");
+
         String name = Name.getText();
         String phoneNumberInput = phoneNumber.getText();
         String numberOfGuest = numberOfGuestInput.getText();
@@ -64,15 +68,17 @@ public class BookingProjectController {
         
         // Lager et nytt BookRoom-objekt
         BookRoom booking = new BookRoom(name, startDate, endDate, numberOfGuests, phoneNumberInput, system);
+        System.out.println(booking);
         booking.findRoom();
         booking.addNewBooking(system);
+
 
         confirmVisible();  // Vis bekrefte når bookingen er gjort
     }
 
     // metode for å åpne excelfilen med bookinger
     @FXML
-    private void switchToExcelFile() {
+    public void switchToExcelFile() {
         anchor1.setVisible(false);
         // skriver ut excel-filen
         // system.openSystem();
