@@ -73,11 +73,17 @@ public class BookingFile {
         String[] headers = {"Name", "StartDate", "EndDate", "Number of Guests", "PhoneNumber", "Room type"};
 
             // Create header row
-            Row headerRow = sheet.createRow(0);
-            for (int colIndex = 0; colIndex < headers.length; colIndex++) {
+            if (sheet.getLastRowNum() == 0 && sheet.getRow(0) == null) {
+
+                Row headerRow = sheet.createRow(0);
+                for (int colIndex = 0; colIndex < headers.length; colIndex++) {
                 Cell cell = headerRow.createCell(colIndex);
                 cell.setCellValue(headers[colIndex]);
             }
+                
+            }
+
+            int startRow = sheet.getLastRowNum() + 1;
 
             //Iterere gjennom rows and columns
             for (int rowIndex = 0; rowIndex < bookingList.size(); rowIndex++) {

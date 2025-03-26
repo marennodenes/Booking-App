@@ -11,7 +11,7 @@ import javafx.scene.layout.AnchorPane;
 
 public class BookingProjectController { 
 
-    private BookingSystem system = new BookingSystem();
+    private BookingSystem system = BookingSystem.getSystem();
 
     @FXML
     private TextField Name;
@@ -74,15 +74,6 @@ public class BookingProjectController {
 
 
         confirmVisible();  // Vis bekrefte når bookingen er gjort
-    }
-
-    // metode for å åpne excelfilen med bookinger
-    @FXML
-    public void switchToExcelFile() {
-        anchor1.setVisible(false);
-        // skriver ut excel-filen
-        // system.openSystem();
-        System.out.println("Skrevet til fil");
     }
 
     public static void main(String[] args) {

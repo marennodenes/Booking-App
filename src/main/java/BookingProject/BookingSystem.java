@@ -17,7 +17,8 @@ public class BookingSystem {
     private DoubleRoom doubleRoom = new DoubleRoom();
     private SingleRoom singleRoom = new SingleRoom();
     protected ArrayList<ArrayList<Object>> bookings = new ArrayList<>(); //2D liste med bookings
-
+    
+    protected static BookingSystem system;
 
     public Suite getSuite() {
         return suite;
@@ -79,6 +80,15 @@ public class BookingSystem {
         }
     }
 
+    public static BookingSystem getSystem(){
+        if (system == null) {
+
+            system = new BookingSystem();
+            
+        }
+        return system;
+    }
+
     public void openSystem(){
         this.writeToFile();
         getFile().readFromFile();
@@ -90,7 +100,7 @@ public class BookingSystem {
 
     public static void main(String[] args) {
 
-        BookingSystem system = new BookingSystem();
+        BookingSystem system = BookingSystem.getSystem();
         
         LocalDate startDateB1 = LocalDate.of(2025, 10, 18);
         LocalDate endDateB1 = LocalDate.of(2025, 10, 20);
@@ -98,11 +108,15 @@ public class BookingSystem {
         booking1.findRoom();
         booking1.addNewBooking(system);
 
+        system.openSystem();
+
         LocalDate startDateB2 = LocalDate.of(2025, 1, 12);
         LocalDate endDateB2 = LocalDate.of(2025, 1, 14);
         BookRoom booking3 = new BookRoom("Karoline", startDateB2, endDateB2,3 , "98512345",system);
         booking3.findRoom();
         booking3.addNewBooking(system);
+
+        system.openSystem();
 
         LocalDate startDateB3 = LocalDate.of(2025, 12, 12);
         LocalDate endDateB3 = LocalDate.of(2025, 12, 14);
@@ -122,7 +136,19 @@ public class BookingSystem {
         booking5.findRoom();
         booking5.addNewBooking(system);
 
-        system.openSystem();
+        LocalDate startDateB6 = LocalDate.of(2025, 12, 12);
+        LocalDate endDateB6 = LocalDate.of(2025, 12, 14);
+        BookRoom booking6 = new BookRoom("Harald", startDateB6, endDateB6,2 , "98512345",system);
+        booking6.findRoom();
+        booking6.addNewBooking(system);
+
+        LocalDate startDateB7 = LocalDate.of(2025, 12, 12);
+        LocalDate endDateB7 = LocalDate.of(2025, 12, 14);
+        BookRoom booking7 = new BookRoom("Marie", startDateB7, endDateB7,2 , "98512345",system);
+        booking7.findRoom();
+        booking7.addNewBooking(system);
+
+        
         
     }
     

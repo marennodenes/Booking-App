@@ -30,7 +30,7 @@ public class BookRoom{
 
         checkPhoneNumber(phoneNumber);
         this.phoneNumber = phoneNumber;
-        this.system = system;
+        this.system = BookingSystem.getSystem();
     }
 
     private boolean checkPhoneNumber(String phoneNumber) {
