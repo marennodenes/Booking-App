@@ -15,7 +15,7 @@ public class BookRoomTest {
 
     @BeforeEach
     void setUp() {
-        system = new BookingSystem();
+        system = BookingSystem.getSystem();
         booking = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432",system);
     }
 

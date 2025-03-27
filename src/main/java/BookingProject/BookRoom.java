@@ -11,7 +11,7 @@ public class BookRoom{
     private LocalDate endDate;
     private int numberOfGuests;
     private String phoneNumber;
-    private BookingSystem system;
+    private BookingSystem system = BookingSystem.getSystem();
 
     private ArrayList<Object> newBooking = new ArrayList<>();
 
@@ -30,7 +30,7 @@ public class BookRoom{
 
         checkPhoneNumber(phoneNumber);
         this.phoneNumber = phoneNumber;
-        this.system = BookingSystem.getSystem();
+        // this.system = BookingSystem.getSystem();
     }
 
     private boolean checkPhoneNumber(String phoneNumber) {
@@ -148,7 +148,7 @@ public class BookRoom{
 
 
     public static void main(String[] args) {
-        BookingSystem system = new BookingSystem();
+        BookingSystem system = BookingSystem.getSystem();
         BookRoom booking = new BookRoom("Test Name", LocalDate.now(), LocalDate.now().plusDays(3), 2, "98765432",system);
         
         system.getSingleRoom().setNumberofRooms(2);
