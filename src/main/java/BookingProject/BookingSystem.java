@@ -127,10 +127,6 @@ public class BookingSystem {
 
     }
 
-    public void removeAllBookings(){
-        
-    }
-
     public static void main(String[] args) {
         
         BookingSystem system = BookingSystem.getSystem();
